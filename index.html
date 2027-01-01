@@ -1,49 +1,40 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#f4f2eb" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
   <title>Iwin Thanikal — Business Analyst</title>
-  <meta
-    name="description"
-    content="Iwin Thanikal is a Business Analyst in Navi Mumbai, turning business needs into clear specifications, thoughtful workflows, and useful digital products."
-  />
-
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://iwinthanikal.github.io/" />
-  <meta property="og:title" content="Iwin Thanikal — Business Analyst" />
-  <meta
-    property="og:description"
-    content="Business analysis, product thinking, and practical digital tools."
-  />
-  <meta property="og:site_name" content="Iwin Thanikal" />
+  <meta name="description" content="Iwin Thanikal is a Business Analyst in Navi Mumbai, translating business needs into clear requirements, practical workflows and useful digital products.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://iwinthanikal.github.io/blog/">
+  <meta property="og:title" content="Iwin Thanikal — Business Analyst">
+  <meta property="og:description" content="Business analysis, product thinking and practical digital tools.">
+  <meta property="og:site_name" content="Iwin Thanikal">
 
   <style>
     :root {
       color-scheme: light;
-      --paper: #f4f2eb;
-      --card: #fbfaf6;
-      --ink: #20231f;
-      --muted: #6b6e66;
-      --line: #dcded5;
-      --green: #315e49;
-      --green-dark: #254a39;
-      --lime: #d4e57a;
-      --orange: #c76c45;
-      --width: 1120px;
+      --paper: #f6f5f0;
+      --card: #fffefa;
+      --ink: #252724;
+      --muted: #70716c;
+      --line: #dfdfd7;
+      --green: #355646;
+      --green-dark: #294536;
+      --orange: #c14f39;
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --width: 1080px;
       --ease: cubic-bezier(.2, .7, .2, 1);
     }
 
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 30px;
+      scroll-padding-top: 24px;
       -webkit-text-size-adjust: 100%;
     }
 
@@ -51,23 +42,13 @@
       margin: 0;
       background: var(--paper);
       color: var(--ink);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system,
-        BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 16px;
-      line-height: 1.65;
+      font: 16px/1.65 var(--sans);
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
     }
 
-    a {
-      color: inherit;
-    }
-
-    a:focus-visible {
-      outline: 2px solid var(--green);
-      outline-offset: 4px;
-      border-radius: 3px;
-    }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
 
     .wrap {
       width: min(var(--width), calc(100% - 64px));
@@ -76,880 +57,306 @@
 
     .topbar {
       display: flex;
+      min-height: 72px;
       align-items: center;
       justify-content: space-between;
-      min-height: 76px;
       border-bottom: 1px solid var(--line);
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       color: var(--ink);
       font-size: .88rem;
-      font-weight: 690;
-      text-decoration: none;
+      font-weight: 680;
       letter-spacing: -.02em;
+      text-decoration: none;
     }
 
     .brand-mark {
       display: grid;
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       place-items: center;
       border-radius: 50%;
       background: var(--green);
-      color: #fff;
-      font-size: .75rem;
+      color: white;
+      font-size: .68rem;
       letter-spacing: -.04em;
     }
 
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: 27px;
-    }
-
+    .nav { display: flex; align-items: center; gap: 25px; }
     .nav a {
       color: var(--muted);
-      font-size: .82rem;
+      font-size: .8rem;
       font-weight: 560;
       text-decoration: none;
       transition: color .18s ease;
     }
-
-    .nav a:hover {
-      color: var(--green);
-    }
-
-    .nav .nav-contact {
-      padding: 8px 13px;
-      border: 1px solid #c8ccc2;
+    .nav a:hover, .footer-links a:hover { color: var(--green); }
+    .nav .contact-link {
+      padding: 7px 12px;
+      border: 1px solid #c9ccc3;
       border-radius: 4px;
       color: var(--ink);
     }
 
     .hero {
       display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr);
-      gap: clamp(40px, 8vw, 110px);
+      grid-template-columns: minmax(0, 1.25fr) minmax(270px, .75fr);
       align-items: center;
-      padding: clamp(72px, 10vw, 126px) 0 98px;
+      gap: clamp(42px, 8vw, 100px);
+      padding: clamp(70px, 9vw, 112px) 0 82px;
       border-bottom: 1px solid var(--line);
     }
 
-    .eyebrow,
-    .section-index,
-    .micro-label {
+    .eyebrow, .section-index, .micro {
       color: var(--green);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: .73rem;
-      font-weight: 650;
-      letter-spacing: .1em;
+      font: 650 .7rem/1.4 var(--mono);
+      letter-spacing: .09em;
       text-transform: uppercase;
     }
 
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      margin: 0 0 24px;
-    }
-
-    .eyebrow::before {
-      width: 25px;
-      height: 1px;
-      background: var(--orange);
-      content: "";
-    }
+    .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 22px; }
+    .eyebrow::before { width: 24px; height: 1px; background: var(--orange); content: ""; }
 
     h1 {
-      max-width: 720px;
       margin: 0;
-      font-size: clamp(3.5rem, 9.5vw, 7.5rem);
-      font-weight: 610;
-      letter-spacing: -.085em;
-      line-height: .9;
+      font: 500 clamp(3.6rem, 9vw, 6.6rem)/.94 var(--serif);
+      letter-spacing: -.075em;
     }
+    .name-period { color: var(--orange); }
 
-    .hero-role {
-      margin: 24px 0 7px;
-      font-size: clamp(1.15rem, 2vw, 1.5rem);
-      font-weight: 520;
-      letter-spacing: -.035em;
-    }
-
-    .hero-place {
-      margin: 0;
-      color: var(--muted);
-      font-size: .92rem;
-    }
+    .hero-role { margin: 20px 0 4px; font-size: 1.18rem; font-weight: 620; letter-spacing: -.025em; }
+    .hero-place { margin: 0; color: var(--muted); font-size: .9rem; }
 
     .hero-copy {
       max-width: 570px;
-      margin: 26px 0 0;
-      color: #4f534b;
-      font-size: clamp(1rem, 1.8vw, 1.13rem);
+      margin: 23px 0 0;
+      color: #50534d;
+      font-size: 1.02rem;
       line-height: 1.8;
     }
 
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 30px;
-    }
-
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 27px; }
     .button {
       display: inline-flex;
-      min-height: 44px;
+      min-height: 43px;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      padding: 10px 15px;
-      border: 1px solid #c8ccc2;
+      gap: 8px;
+      padding: 9px 15px;
+      border: 1px solid #c9ccc3;
       border-radius: 4px;
-      background: transparent;
       color: var(--ink);
-      font-size: .86rem;
+      font-size: .84rem;
       font-weight: 620;
       text-decoration: none;
-      transition:
-        transform .2s var(--ease),
-        background .2s var(--ease),
-        border-color .2s var(--ease),
-        color .2s var(--ease);
+      transition: transform .2s var(--ease), background .2s ease, border-color .2s ease;
     }
+    .button:hover { transform: translateY(-2px); border-color: var(--green); }
+    .button-primary { border-color: var(--green); background: var(--green); color: white; }
+    .button-primary:hover { border-color: var(--green-dark); background: var(--green-dark); }
 
-    .button:hover {
-      transform: translateY(-2px);
-      border-color: var(--green);
-    }
-
-    .button-primary {
-      border-color: var(--green);
-      background: var(--green);
-      color: #fff;
-    }
-
-    .button-primary:hover {
-      border-color: var(--green-dark);
-      background: var(--green-dark);
-      color: #fff;
-    }
-
-    .button-arrow {
-      font-size: 1rem;
-      line-height: 1;
-    }
-
-    .process-card {
-      position: relative;
-      overflow: hidden;
-      padding: 26px;
-      border: 1px solid #d5d8ce;
-      border-radius: 7px;
+    .company-card {
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
       background: var(--card);
-      box-shadow: 0 18px 50px #29352b0b;
+      box-shadow: 0 16px 42px #28362b0b;
     }
-
-    .process-card::after {
-      position: absolute;
-      top: -66px;
-      right: -54px;
-      width: 150px;
-      height: 150px;
-      border: 1px solid #dfe4d3;
-      border-radius: 50%;
-      box-shadow: 0 0 0 22px #dfe4d326, 0 0 0 46px #dfe4d31a;
-      content: "";
-    }
-
-    .process-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .process-head span:first-child {
+    .company-card-label {
+      margin: 0 0 18px;
       color: var(--muted);
-      font-size: .78rem;
-      font-weight: 600;
+      font: .68rem/1.4 var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
     }
-
-    .process-head span:last-child {
-      color: var(--green);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: .72rem;
-    }
-
-    .steps {
-      position: relative;
-      display: grid;
-      gap: 20px;
-      padding: 24px 0 3px;
-    }
-
-    .steps::before {
-      position: absolute;
-      top: 42px;
-      bottom: 26px;
-      left: 17px;
-      width: 1px;
-      background: #c9d0c4;
-      content: "";
-    }
-
-    .step {
-      position: relative;
-      display: grid;
-      grid-template-columns: 35px 1fr;
-      gap: 12px;
-      align-items: start;
-    }
-
-    .step-no {
-      z-index: 1;
-      display: grid;
-      width: 35px;
-      height: 35px;
-      place-items: center;
-      border: 1px solid #c9d0c4;
-      border-radius: 50%;
-      background: var(--card);
-      color: var(--green);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: .68rem;
-    }
-
-    .step strong {
-      display: block;
-      margin-top: 1px;
-      font-size: .88rem;
-      font-weight: 660;
-      letter-spacing: -.015em;
-    }
-
-    .step small {
-      display: block;
-      margin-top: 2px;
-      color: var(--muted);
-      font-size: .77rem;
-    }
-
-    .process-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 23px;
-      padding: 12px 13px;
+    .company-main { display: flex; align-items: center; gap: 13px; }
+    .company-logo {
+      width: 53px;
+      height: 53px;
+      flex: 0 0 auto;
+      padding: 4px;
+      border: 1px solid var(--line);
       border-radius: 4px;
-      background: #edf0e8;
-      color: var(--green-dark);
-      font-size: .75rem;
-      font-weight: 620;
+      background: white;
+      object-fit: contain;
     }
-
-    .process-foot span:last-child {
-      color: var(--orange);
-      font-size: 1rem;
+    .company-card h2 { margin: 0; font-size: .98rem; letter-spacing: -.02em; }
+    .company-card p:not(.company-card-label) { margin: 3px 0 0; color: var(--muted); font-size: .8rem; }
+    .company-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 20px;
+      padding-top: 13px;
+      border-top: 1px solid var(--line);
+      color: var(--green);
+      font-size: .8rem;
+      font-weight: 650;
+      text-decoration: none;
     }
+    .company-link:hover { color: var(--orange); }
 
     .section {
       display: grid;
-      grid-template-columns: 190px minmax(0, 1fr);
-      gap: clamp(25px, 5vw, 70px);
-      padding: 66px 0;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: clamp(25px, 5vw, 65px);
+      padding: 58px 0;
       border-bottom: 1px solid var(--line);
     }
-
-    .section-heading {
-      display: flex;
-      align-items: flex-start;
-      gap: 13px;
-    }
-
-    .section-index {
-      margin-top: 4px;
-      color: var(--orange);
-      font-size: .68rem;
-    }
-
-    h2 {
+    .section-heading { display: flex; align-items: flex-start; gap: 12px; }
+    .section-index { margin-top: 3px; color: var(--orange); font-size: .66rem; }
+    .section-heading h2 {
       margin: 0;
-      font-size: .8rem;
+      font-size: .78rem;
       font-weight: 680;
       letter-spacing: .08em;
       text-transform: uppercase;
     }
-
     .about-copy {
-      max-width: 690px;
+      max-width: 680px;
       margin: 0;
-      color: #444840;
-      font-size: clamp(1.05rem, 2vw, 1.25rem);
-      line-height: 1.85;
+      color: #474a44;
+      font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+      line-height: 1.82;
     }
+    .about-note { display: flex; align-items: center; gap: 11px; margin: 20px 0 0; color: var(--muted); font-size: .8rem; }
+    .about-note::before { width: 26px; height: 1px; background: var(--orange); content: ""; }
 
-    .about-note {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 25px;
-      color: var(--muted);
-      font-size: .82rem;
-    }
-
-    .about-note::before {
-      width: 30px;
-      height: 1px;
-      background: var(--orange);
-      content: "";
-    }
-
-    .entry + .entry {
-      margin-top: 28px;
-      padding-top: 25px;
-      border-top: 1px solid var(--line);
-    }
-
-    .entry-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 5px 18px;
-    }
-
-    h3 {
-      margin: 0;
-      font-size: 1.02rem;
-      font-weight: 670;
-      letter-spacing: -.025em;
-      line-height: 1.45;
-    }
-
-    .date {
-      color: var(--muted);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: .73rem;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .organization {
-      margin: 5px 0 0;
-      color: var(--muted);
-      font-size: .9rem;
-    }
-
-    .experience-line {
-      display: grid;
-      grid-template-columns: 8px 1fr;
-      gap: 13px;
-      align-items: start;
-      margin-top: 3px;
-    }
-
+    .experience-line { display: grid; grid-template-columns: 8px 1fr; gap: 13px; }
     .experience-line::before {
-      width: 7px;
-      height: 7px;
-      margin-top: 9px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 0 4px #315e491c;
-      content: "";
+      width: 7px; height: 7px; margin-top: 10px; border-radius: 50%;
+      background: var(--green); box-shadow: 0 0 0 4px #3556461c; content: "";
     }
+    .entry-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 5px 18px; }
+    h3 { margin: 0; font-size: 1rem; font-weight: 660; letter-spacing: -.02em; line-height: 1.45; }
+    .date { color: var(--muted); font: .7rem/1.5 var(--mono); font-variant-numeric: tabular-nums; }
+    .organization { margin: 6px 0 0; color: var(--muted); font-size: .86rem; }
+    .organization a { color: var(--green-dark); font-weight: 620; text-decoration: none; }
 
-    .project-list {
-      display: grid;
-      gap: 15px;
-    }
-
+    .projects { display: grid; gap: 14px; }
     .project {
       display: grid;
-      grid-template-columns: minmax(130px, .72fr) minmax(0, 1.28fr);
-      gap: 24px;
-      padding: 16px;
-      border: 1px solid #dcded5;
-      border-radius: 6px;
+      grid-template-columns: minmax(130px, .7fr) minmax(0, 1.3fr);
+      gap: 22px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
       background: var(--card);
-      transition:
-        transform .22s var(--ease),
-        border-color .22s var(--ease),
-        box-shadow .22s var(--ease);
+      transition: transform .2s var(--ease), box-shadow .2s var(--ease);
     }
-
-    .project:hover {
-      transform: translateY(-3px);
-      border-color: #c2c9bd;
-      box-shadow: 0 12px 28px #29352b0c;
-    }
-
+    .project:hover { transform: translateY(-2px); box-shadow: 0 12px 28px #28362b0b; }
     .project-art {
-      position: relative;
       display: grid;
-      min-height: 178px;
+      min-height: 165px;
       overflow: hidden;
       place-items: center;
-      border-radius: 4px;
-      background: #e7ebe1;
+      border-radius: 3px;
+      background: #e9ece5;
     }
-
-    .project-art.crm {
-      background:
-        linear-gradient(135deg, transparent 49.7%, #315e4924 50%, transparent 50.3%),
-        #e9ede5;
-    }
-
-    .mini-window {
+    .project-art.depth { background: #ecebe3; }
+    .mini-window, .depth-card {
       width: 78%;
       padding: 12px;
-      border: 1px solid #d7ddd2;
-      border-radius: 5px;
-      background: #fbfcf8;
-      box-shadow: 0 8px 22px #1a28160e;
-      transform: rotate(-3deg);
-    }
-
-    .window-dots {
-      display: flex;
-      gap: 4px;
-      margin-bottom: 10px;
-    }
-
-    .window-dots i {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: #c8cec3;
-    }
-
-    .ui-row {
-      display: grid;
-      grid-template-columns: 22px 1fr 28px;
-      gap: 6px;
-      align-items: center;
-      margin-top: 6px;
-    }
-
-    .ui-avatar {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: #d6dfce;
-    }
-
-    .ui-lines {
-      display: grid;
-      gap: 4px;
-    }
-
-    .ui-lines i {
-      height: 4px;
+      border: 1px solid #d9ddd3;
       border-radius: 4px;
-      background: #d9ddd5;
+      background: #fffefa;
+      box-shadow: 0 8px 20px #1a28160e;
     }
+    .mini-window { transform: rotate(-3deg); }
+    .window-dots { display: flex; gap: 4px; margin-bottom: 9px; }
+    .window-dots i { width: 5px; height: 5px; border-radius: 50%; background: #c8cec3; }
+    .ui-row { display: grid; grid-template-columns: 20px 1fr 26px; gap: 6px; align-items: center; margin-top: 6px; }
+    .ui-avatar { width: 18px; height: 18px; border-radius: 50%; background: #d6dfce; }
+    .ui-lines { display: grid; gap: 4px; }
+    .ui-lines i { height: 4px; border-radius: 4px; background: #d9ddd5; }
+    .ui-lines i:last-child { width: 62%; background: #e8eae5; }
+    .ui-tag { width: 26px; height: 8px; border-radius: 8px; background: #dbe8cf; }
+    .depth-card { transform: rotate(3deg); }
+    .depth-top { display: flex; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid #e5e5dd; }
+    .depth-avatar { width: 23px; height: 23px; border-radius: 50%; background: #c7d5c5; }
+    .depth-lines { flex: 1; }
+    .depth-lines i { display: block; width: 70%; height: 5px; margin: 3px 0; border-radius: 4px; background: #cfd3ca; }
+    .depth-lines i:last-child { width: 45%; background: #e2e4de; }
+    .depth-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 11px; }
+    .depth-stats span { padding: 6px 3px; border-radius: 3px; background: #eff1eb; text-align: center; }
+    .depth-stats b { display: block; color: var(--green); font: .55rem/1.3 var(--mono); }
+    .depth-stats i { display: block; width: 70%; height: 3px; margin: 4px auto 0; border-radius: 4px; background: #d7dbd1; }
 
-    .ui-lines i:last-child {
-      width: 62%;
-      background: #e8eae5;
-    }
-
-    .ui-tag {
-      width: 28px;
-      height: 9px;
-      border-radius: 8px;
-      background: #dbe8cf;
-    }
-
-    .project-art.depth {
-      background: #e8e8df;
-    }
-
-    .depth-card {
-      position: relative;
-      width: 78%;
-      padding: 15px 14px;
-      border: 1px solid #d8d8cf;
-      border-radius: 5px;
-      background: #fbfaf6;
-      box-shadow: 0 8px 22px #1a28160e;
-      transform: rotate(3deg);
-    }
-
-    .depth-top {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding-bottom: 11px;
-      border-bottom: 1px solid #e5e5dd;
-    }
-
-    .depth-avatar {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: #c7d5c5;
-    }
-
-    .depth-lines {
-      flex: 1;
-    }
-
-    .depth-lines i {
-      display: block;
-      width: 70%;
-      height: 5px;
-      margin: 3px 0;
-      border-radius: 4px;
-      background: #cfd3ca;
-    }
-
-    .depth-lines i:last-child {
-      width: 45%;
-      background: #e2e4de;
-    }
-
-    .depth-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      margin-top: 12px;
-    }
-
-    .depth-stats span {
-      display: block;
-      padding: 7px 4px;
-      border-radius: 3px;
-      background: #eff1eb;
-      text-align: center;
-    }
-
-    .depth-stats b {
-      display: block;
-      color: var(--green);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: .62rem;
-    }
-
-    .depth-stats i {
-      display: block;
-      width: 70%;
-      height: 3px;
-      margin: 4px auto 0;
-      border-radius: 4px;
-      background: #d7dbd1;
-    }
-
-    .project-copy {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 4px 2px 3px 0;
-    }
-
-    .project-type {
-      margin: 0 0 9px;
-      color: var(--green);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: .67rem;
-      font-weight: 650;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-
-    .project-copy h3 {
-      font-size: 1.08rem;
-    }
-
-    .project-copy p:not(.project-type) {
-      margin: 9px 0 0;
-      color: #555950;
-      font-size: .88rem;
-      line-height: 1.7;
-    }
-
+    .project-copy { display: flex; flex-direction: column; align-items: flex-start; padding: 3px 2px 2px 0; }
+    .project-type { margin: 0 0 7px; color: var(--green); font: 650 .64rem/1.4 var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+    .project-copy h3 { font-size: 1.04rem; }
+    .project-copy p:not(.project-type) { margin: 8px 0 0; color: #555950; font-size: .84rem; line-height: 1.68; }
     .project-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      margin-top: auto;
-      padding-top: 15px;
-      color: var(--green-dark);
-      font-size: .82rem;
-      font-weight: 650;
-      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 7px; margin-top: auto; padding-top: 13px;
+      color: var(--green-dark); font-size: .79rem; font-weight: 650; text-decoration: none;
     }
 
-    .project-link span {
-      transition: transform .2s var(--ease);
-    }
-
-    .project-link:hover span {
-      transform: translateX(3px);
-    }
-
-    .education-entry {
-      padding: 18px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .education-entry:first-child {
-      padding-top: 0;
-    }
-
-    .education-entry:last-child {
-      padding-bottom: 0;
-      border-bottom: 0;
-    }
-
-    .education-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
+    .education-entry { padding: 17px 0; border-bottom: 1px solid var(--line); }
+    .education-entry:first-child { padding-top: 0; }
+    .education-entry:last-child { padding-bottom: 0; border-bottom: 0; }
+    .education-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .institution-link {
-      display: inline-grid;
-      width: 32px;
-      height: 32px;
-      flex: 0 0 auto;
-      place-items: center;
-      border: 1px solid #cbd0c6;
-      border-radius: 50%;
-      color: var(--green);
-      font-size: .95rem;
-      text-decoration: none;
-      transition:
-        transform .2s var(--ease),
-        background .2s var(--ease),
-        border-color .2s var(--ease);
+      display: grid; width: 31px; height: 31px; flex: 0 0 auto; place-items: center;
+      border: 1px solid #cbd0c6; border-radius: 50%; color: var(--green);
+      font-size: .9rem; text-decoration: none; transition: transform .2s var(--ease), background .2s ease;
     }
+    .institution-link:hover { transform: translate(2px, -2px); background: #e9eee6; }
+    .education-detail { margin: 5px 0 0; color: var(--muted); font-size: .82rem; }
+    .education-note { margin: 8px 0 0; color: #555950; font-size: .84rem; }
 
-    .institution-link:hover {
-      transform: translate(2px, -2px);
-      border-color: var(--green);
-      background: #e9eee6;
-    }
-
-    .education-detail {
-      margin: 5px 0 0;
-      color: var(--muted);
-      font-size: .84rem;
-    }
-
-    .education-note {
-      margin: 9px 0 0;
-      color: #555950;
-      font-size: .87rem;
-    }
-
-    .cert-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .cert-list li {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 4px 18px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .cert-list li:first-child {
-      padding-top: 0;
-    }
-
-    .cert-list li:last-child {
-      padding-bottom: 0;
-      border-bottom: 0;
-    }
-
-    .cert-name {
-      font-size: .9rem;
-      font-weight: 620;
-    }
-
-    .cert-issuer {
-      color: var(--muted);
-      font-size: .84rem;
-    }
+    .cert-list { margin: 0; padding: 0; list-style: none; }
+    .cert-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 18px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+    .cert-list li:first-child { padding-top: 0; }
+    .cert-list li:last-child { padding-bottom: 0; border-bottom: 0; }
+    .cert-name { font-size: .87rem; font-weight: 620; }
+    .cert-issuer { color: var(--muted); font-size: .81rem; }
 
     .closing {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 22px;
-      margin-top: 68px;
-      padding: 28px;
-      border-radius: 6px;
-      background: var(--green);
-      color: #fff;
+      display: flex; align-items: center; justify-content: space-between; gap: 22px;
+      margin-top: 58px; padding: 25px; border-radius: 5px; background: var(--green); color: white;
     }
-
-    .closing p {
-      max-width: 520px;
-      margin: 0;
-      font-size: clamp(1.1rem, 2.5vw, 1.55rem);
-      font-weight: 530;
-      letter-spacing: -.035em;
-      line-height: 1.4;
-    }
-
+    .closing p { max-width: 520px; margin: 0; font: 500 clamp(1.08rem, 2.4vw, 1.45rem)/1.4 var(--serif); letter-spacing: -.025em; }
     .closing a {
-      display: inline-flex;
-      min-height: 42px;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 9px 14px;
-      border: 1px solid #ffffff65;
-      border-radius: 4px;
-      color: #fff;
-      font-size: .82rem;
-      font-weight: 620;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background .2s ease, color .2s ease;
+      display: inline-flex; min-height: 40px; align-items: center; gap: 8px; padding: 8px 13px;
+      border: 1px solid #ffffff70; border-radius: 4px; color: white; font-size: .8rem; font-weight: 620;
+      text-decoration: none; white-space: nowrap;
     }
-
-    .closing a:hover {
-      background: var(--lime);
-      color: var(--ink);
-    }
+    .closing a:hover { background: white; color: var(--green-dark); }
 
     footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-      padding: 28px 0 36px;
-      color: var(--muted);
-      font-size: .78rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; padding: 26px 0 34px; color: var(--muted); font-size: .76rem;
     }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
 
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; gap: 34px; }
+      .company-card { max-width: 480px; }
+      .section { grid-template-columns: 145px minmax(0, 1fr); }
     }
-
-    .footer-links a {
-      color: var(--muted);
-      text-decoration: none;
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 38px, var(--width)); }
+      .topbar { min-height: 64px; }
+      .nav { gap: 12px; }
+      .nav a { font-size: .72rem; }
+      .nav a:nth-child(2) { display: none; }
+      .nav .contact-link { padding: 6px 9px; }
+      .hero { padding: 57px 0 48px; }
+      h1 { font-size: clamp(3.35rem, 16vw, 4.8rem); }
+      .section { grid-template-columns: 1fr; gap: 15px; padding: 40px 0; }
+      .project { grid-template-columns: 1fr; gap: 13px; padding: 11px; }
+      .project-art { min-height: 145px; }
+      .project-copy { padding: 2px 4px 5px; }
+      .project-link { margin-top: 12px; }
+      .closing { align-items: flex-start; flex-direction: column; margin-top: 40px; padding: 20px; }
     }
-
-    .footer-links a:hover {
-      color: var(--green);
-    }
-
-    @media (max-width: 780px) {
-      .hero {
-        grid-template-columns: 1fr;
-        gap: 42px;
-      }
-
-      .process-card {
-        max-width: 480px;
-      }
-
-      .section {
-        grid-template-columns: 145px minmax(0, 1fr);
-      }
-
-      .project {
-        grid-template-columns: 155px minmax(0, 1fr);
-        gap: 18px;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .wrap {
-        width: min(100% - 40px, var(--width));
-      }
-
-      .topbar {
-        min-height: 66px;
-      }
-
-      .nav {
-        gap: 14px;
-      }
-
-      .nav a {
-        font-size: .74rem;
-      }
-
-      .nav a:nth-child(2) {
-        display: none;
-      }
-
-      .nav .nav-contact {
-        padding: 7px 10px;
-      }
-
-      .hero {
-        padding: 65px 0 58px;
-      }
-
-      h1 {
-        font-size: clamp(3.4rem, 17vw, 5rem);
-      }
-
-      .section {
-        grid-template-columns: 1fr;
-        gap: 18px;
-        padding: 43px 0;
-      }
-
-      .section-heading {
-        align-items: center;
-      }
-
-      .project {
-        grid-template-columns: 1fr;
-        gap: 15px;
-        padding: 12px;
-      }
-
-      .project-art {
-        min-height: 150px;
-      }
-
-      .project-copy {
-        padding: 2px 4px 6px;
-      }
-
-      .project-link {
-        margin-top: 14px;
-      }
-
-      .closing {
-        align-items: flex-start;
-        flex-direction: column;
-        margin-top: 44px;
-        padding: 22px;
-      }
-    }
-
     @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-      }
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
@@ -960,80 +367,51 @@
         <span class="brand-mark" aria-hidden="true">IT</span>
         <span>Iwin Thanikal</span>
       </a>
-
       <nav class="nav" aria-label="Main navigation">
         <a href="#work">Work</a>
         <a href="#background">Background</a>
-        <a class="nav-contact" href="mailto:iwinthanikal@gmail.com">Get in touch ↗</a>
+        <a class="contact-link" href="mailto:iwinthanikal@gmail.com">Get in touch ↗</a>
       </nav>
     </header>
 
     <main id="top">
       <section class="hero" aria-labelledby="hero-title">
         <div>
-          <p class="eyebrow">Business Analyst · Navi Mumbai, India</p>
-          <h1 id="hero-title">Iwin<br />Thanikal<span style="color:var(--orange)">.</span></h1>
+          <p class="eyebrow">Navi Mumbai, Maharashtra, India</p>
+          <h1 id="hero-title">Iwin<br>Thanikal<span class="name-period">.</span></h1>
           <p class="hero-role">Business Analyst</p>
-          <p class="hero-place">Marketing roots. Systems mindset. Product focus.</p>
+          <p class="hero-place">Marketing roots · Systems mindset · Product focus</p>
           <p class="hero-copy">
-            I make complex work easier to understand. From the first business
-            question to the finished workflow, I help turn scattered requirements
-            into clear decisions and useful products.
+            I turn business needs into clear requirements, workable processes,
+            and products teams can deliver. My background spans marketing and
+            residential real estate, with hands-on work in web tools and Chrome
+            extensions.
           </p>
-
           <nav class="actions" aria-label="Contact and profile links">
-            <a class="button button-primary" href="https://www.linkedin.com/in/iwinthanikal/" target="_blank" rel="noopener noreferrer">
-              LinkedIn <span class="button-arrow" aria-hidden="true">↗</span>
-            </a>
+            <a class="button button-primary" href="https://www.linkedin.com/in/iwinthanikal/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
             <a class="button" href="mailto:iwinthanikal@gmail.com">Email</a>
-            <a class="button" href="https://github.com/iwinthanikal" target="_blank" rel="noopener noreferrer">
-              GitHub <span class="button-arrow" aria-hidden="true">↗</span>
-            </a>
+            <a class="button" href="https://github.com/iwinthanikal" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
           </nav>
         </div>
 
-        <aside class="process-card" aria-label="My approach to business analysis">
-          <div class="process-head">
-            <span>A practical way of working</span>
-            <span>FIELD NOTES / 01</span>
-          </div>
-
-          <div class="steps">
-            <div class="step">
-              <span class="step-no">01</span>
-              <div>
-                <strong>Understand the need</strong>
-                <small>People, context, and the real problem</small>
-              </div>
-            </div>
-            <div class="step">
-              <span class="step-no">02</span>
-              <div>
-                <strong>Make it workable</strong>
-                <small>Requirements, flows, and decisions</small>
-              </div>
-            </div>
-            <div class="step">
-              <span class="step-no">03</span>
-              <div>
-                <strong>Move it forward</strong>
-                <small>Clear handoffs and useful outcomes</small>
-              </div>
+        <aside class="company-card" aria-label="Current company">
+          <p class="company-card-label">Current role</p>
+          <div class="company-main">
+            <img class="company-logo" data-osource-logo alt="Osource Global logo">
+            <div>
+              <h2>Osource Global</h2>
+              <p>Business Analyst · Full-time</p>
+              <p>Navi Mumbai, Maharashtra</p>
             </div>
           </div>
-
-          <div class="process-foot">
-            <span>Clarity is a product feature.</span>
-            <span aria-hidden="true">↗</span>
-          </div>
+          <a class="company-link" href="https://osourceglobal.com/" target="_blank" rel="noopener noreferrer">
+            Visit company website <span aria-hidden="true">↗</span>
+          </a>
         </aside>
       </section>
 
       <section class="section" id="about" aria-labelledby="about-title">
-        <div class="section-heading">
-          <span class="section-index">01</span>
-          <h2 id="about-title">A little context</h2>
-        </div>
+        <div class="section-heading"><span class="section-index">01</span><h2 id="about-title">A little context</h2></div>
         <div>
           <p class="about-copy">
             My background is in marketing, including residential real estate.
@@ -1047,32 +425,26 @@
       </section>
 
       <section class="section" id="experience" aria-labelledby="experience-title">
-        <div class="section-heading">
-          <span class="section-index">02</span>
-          <h2 id="experience-title">Experience</h2>
-        </div>
-        <div>
-          <article class="experience-line">
-            <div>
-              <div class="entry-head">
-                <h3>Business Analyst</h3>
-                <span class="date">Aug 2026 — Present</span>
-              </div>
-              <p class="organization">Osos Global · Full-time · Navi Mumbai, Maharashtra</p>
+        <div class="section-heading"><span class="section-index">02</span><h2 id="experience-title">Experience</h2></div>
+        <div class="experience-line">
+          <div>
+            <div class="entry-head">
+              <h3>Business Analyst</h3>
+              <span class="date">August 2026 — Present</span>
             </div>
-          </article>
+            <p class="organization">
+              <a href="https://osourceglobal.com/" target="_blank" rel="noopener noreferrer">Osource Global ↗</a>
+              · Full-time · Navi Mumbai, Maharashtra
+            </p>
+          </div>
         </div>
       </section>
 
       <section class="section" id="work" aria-labelledby="work-title">
-        <div class="section-heading">
-          <span class="section-index">03</span>
-          <h2 id="work-title">Selected work</h2>
-        </div>
-
-        <div class="project-list">
+        <div class="section-heading"><span class="section-index">03</span><h2 id="work-title">Selected work</h2></div>
+        <div class="projects">
           <article class="project">
-            <div class="project-art crm" aria-hidden="true">
+            <div class="project-art" aria-hidden="true">
               <div class="mini-window">
                 <div class="window-dots"><i></i><i></i><i></i></div>
                 <div class="ui-row"><span class="ui-avatar"></span><span class="ui-lines"><i></i><i></i></span><span class="ui-tag"></span></div>
@@ -1083,24 +455,15 @@
             <div class="project-copy">
               <p class="project-type">Business analysis · Portfolio project</p>
               <h3>CRM and Complaint Management System</h3>
-              <p>
-                A 60-page analysis project bringing the requirements and user
-                journey together through a BRD, workflow diagram, wireframes,
-                and use cases.
-              </p>
-              <a class="project-link" href="https://github.com/iwinthanikal" target="_blank" rel="noopener noreferrer">
-                View project <span aria-hidden="true">↗</span>
-              </a>
+              <p>A 60-page analysis project with a BRD, workflow diagram, wireframes, and use cases.</p>
+              <a class="project-link" href="https://github.com/iwinthanikal" target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true">↗</span></a>
             </div>
           </article>
 
           <article class="project">
             <div class="project-art depth" aria-hidden="true">
               <div class="depth-card">
-                <div class="depth-top">
-                  <span class="depth-avatar"></span>
-                  <span class="depth-lines"><i></i><i></i></span>
-                </div>
+                <div class="depth-top"><span class="depth-avatar"></span><span class="depth-lines"><i></i><i></i></span></div>
                 <div class="depth-stats">
                   <span><b>PROFILE</b><i></i></span>
                   <span><b>ACTIVITY</b><i></i></span>
@@ -1111,24 +474,15 @@
             <div class="project-copy">
               <p class="project-type">Chrome extension · Digital product</p>
               <h3>ProDepth</h3>
-              <p>
-                A Chrome extension concept for surfacing deeper LinkedIn profile
-                stats in a focused, easy-to-scan view.
-              </p>
-              <a class="project-link" href="https://github.com/iwinthanikal" target="_blank" rel="noopener noreferrer">
-                View project <span aria-hidden="true">↗</span>
-              </a>
+              <p>A Chrome extension that surfaces deeper LinkedIn profile stats in a focused, easy-to-scan view.</p>
+              <a class="project-link" href="https://github.com/iwinthanikal" target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true">↗</span></a>
             </div>
           </article>
         </div>
       </section>
 
       <section class="section" id="background" aria-labelledby="education-title">
-        <div class="section-heading">
-          <span class="section-index">04</span>
-          <h2 id="education-title">Education</h2>
-        </div>
-
+        <div class="section-heading"><span class="section-index">04</span><h2 id="education-title">Education</h2></div>
         <div>
           <article class="education-entry">
             <div class="education-top">
@@ -1138,15 +492,13 @@
             <p class="education-detail">May 2026 – July 2026</p>
             <p class="education-note">Microsoft Power BI, IT business analysis, and 11 more skills.</p>
           </article>
-
           <article class="education-entry">
             <div class="education-top">
-              <h3>Bakliwal Foundation</h3>
+              <h3>Bachelor of Business Administration (BBA), Marketing</h3>
               <a class="institution-link" href="https://share.google/yBHRnX38nIi16i8Xw" target="_blank" rel="noopener noreferrer" aria-label="Visit Bakliwal Foundation">↗</a>
             </div>
-            <p class="education-detail">BBA, Marketing · August 2023 – April 2026</p>
+            <p class="education-detail">Bakliwal Foundation · August 2023 – April 2026</p>
           </article>
-
           <article class="education-entry">
             <div class="education-top">
               <h3>Harmony School</h3>
@@ -1158,17 +510,12 @@
       </section>
 
       <section class="section" id="certifications" aria-labelledby="certifications-title">
-        <div class="section-heading">
-          <span class="section-index">05</span>
-          <h2 id="certifications-title">Certifications</h2>
-        </div>
-        <div>
-          <ul class="cert-list">
-            <li><span class="cert-name">Google AI Essentials</span><span class="cert-issuer">Google · via Coursera</span></li>
-            <li><span class="cert-name">Effective Leadership</span><span class="cert-issuer">HP LIFE</span></li>
-            <li><span class="cert-name">Market Research</span><span class="cert-issuer">Great Learning</span></li>
-          </ul>
-        </div>
+        <div class="section-heading"><span class="section-index">05</span><h2 id="certifications-title">Certifications</h2></div>
+        <ul class="cert-list">
+          <li><span class="cert-name">Google AI Essentials</span><span class="cert-issuer">Google · via Coursera</span></li>
+          <li><span class="cert-name">Effective Leadership</span><span class="cert-issuer">HP LIFE</span></li>
+          <li><span class="cert-name">Market Research</span><span class="cert-issuer">Great Learning</span></li>
+        </ul>
       </section>
 
       <aside class="closing">
@@ -1188,6 +535,8 @@
   </div>
 
   <script>
+    const osourceLogo = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCMRXhpZgAATU0AKgAAAAgABQESAAMAAAABAAEAAAEaAAUAAAABAAAASgEbAAUAAAABAAAAUgEoAAMAAAABAAIAAIdpAAQAAAABAAAAWgAAAAAAAABIAAAAAQAAAEgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAATCgAwAEAAAAAQAAATAAAAAA/8AAEQgBMAEwAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQAAQECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2eHl6g4SFhoeIiYqSk5SVlpeYmZqio6SlpqeoqaqysrS0tbe4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/bAEMAAgICAgICBAICBAUEBAQFBwUFBQUHCQcHBwcHCQsJCQkJCQkLCwsLCwsLCw0NDQ0NDRAQEBAQEBASEhISEhISEhISEv/bAEMBAwMDBAQECAQECBIMCgwSEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEv/dAAQAE//aAAwDAQACEQMRAD8A/fyiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9D9/KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9P9/KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//S/fyiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9T9/KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP//Z";
+    document.querySelectorAll("[data-osource-logo]").forEach(image => image.src = osourceLogo);
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>

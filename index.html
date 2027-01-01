@@ -498,13 +498,19 @@
       gap: 14px;
     }
     .company-logo {
-      display: grid;
-      place-items: center;
       width: 54px;
       height: 54px;
       flex: 0 0 auto;
+      padding: 5px;
       border: 1px solid var(--line);
       border-radius: var(--radius-sm);
+      background: #ffffff;
+      object-fit: contain;
+    }
+    .company-logo.logo-fallback {
+      display: grid;
+      place-items: center;
+      padding: 0;
       background: linear-gradient(145deg, #1f4b3c 0%, #153328 100%);
       color: #ffffff;
       font-family: var(--mono);
@@ -801,13 +807,19 @@
       gap: 14px;
     }
     .exp-logo {
-      display: grid;
-      place-items: center;
       width: 40px;
       height: 40px;
       flex: 0 0 auto;
+      padding: 4px;
       border: 1px solid var(--line);
       border-radius: var(--radius-sm);
+      background: #ffffff;
+      object-fit: contain;
+    }
+    .exp-logo.logo-fallback {
+      display: grid;
+      place-items: center;
+      padding: 0;
       background: linear-gradient(145deg, #1f4b3c 0%, #153328 100%);
       color: #ffffff;
       font-family: var(--mono);
@@ -1766,7 +1778,8 @@
         </div>
         <div class="hero-card-body">
           <div class="company-row">
-            <div class="company-logo" aria-label="Osource Global">OG</div>
+            <img class="company-logo" src="osource-logo.png" alt="Osource Global logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+            <div class="company-logo logo-fallback" style="display:none" aria-label="Osource Global">OG</div>
             <div>
               <h2>Osource Global</h2>
               <p>Business Analyst · Full-time</p>
@@ -1861,7 +1874,8 @@
         <article class="exp-card">
           <div class="exp-top">
             <div class="exp-role-wrap">
-              <div class="exp-logo" aria-label="Osource Global">OG</div>
+              <img class="exp-logo" src="osource-logo.png" alt="Osource Global logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+              <div class="exp-logo logo-fallback" style="display:none" aria-label="Osource Global">OG</div>
               <div>
                 <h3>Business Analyst</h3>
                 <p class="exp-company">

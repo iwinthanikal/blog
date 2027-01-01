@@ -1,136 +1,625 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Iwin Thanikal | Business Analyst</title>
-<meta name="description" content="Iwin Thanikal, Business Analyst in Navi Mumbai. Requirements, workflows and working products.">
-<meta property="og:title" content="Iwin Thanikal | Business Analyst">
-<meta property="og:description" content="Requirements, workflows and working products.">
-<meta property="og:url" content="https://iwinthanikal.github.io">
-<meta property="og:type" content="website">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f5f7fb;--ink:#101a33;--mute:#56607a;--blue:#2f52e0;--mint:#0e9f84;--line:#dbe0ee}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:17px/1.65 'Instrument Sans',system-ui,sans-serif}
-.wrap{max-width:860px;margin:auto;padding:0 24px}
-nav{display:flex;flex-wrap:wrap;gap:22px;padding-top:24px;padding-bottom:24px}
-nav a{color:var(--mute);text-decoration:none}
-nav a:hover{color:var(--blue)}
-h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1}
-h1{font-size:clamp(2.8rem,9vw,5.4rem);font-weight:800;letter-spacing:-.03em;margin:32px 0 16px}
-.lead{font-size:1.25rem;color:var(--mute);max-width:34em}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}
-.btn{padding:12px 22px;border:1.5px solid var(--ink);border-radius:40px;color:var(--ink);background:none;text-decoration:none;font:600 1rem 'Instrument Sans',sans-serif;cursor:pointer;transition:.2s}
-.btn:hover{transform:translateY(-2px);background:var(--ink);color:#fff}
-.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
-canvas{display:block;width:100%;height:280px;cursor:pointer}
-.hint{color:var(--mute);font-size:.9rem;text-align:center}
-section{padding-top:80px}
-h2{font-size:2rem;margin-bottom:20px}
-details{border-top:1px solid var(--line);padding:18px 0}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary h3{font-size:1.35rem}
-summary::after{content:"+";font-size:1.6rem;color:var(--blue);line-height:1;transition:.25s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--mute);padding-top:10px;max-width:38em;animation:in .35s ease}
-@keyframes in{from{opacity:0;transform:translateY(-6px)}}
-.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;border-top:1px solid var(--line);padding:16px 0}
-.row span{color:var(--mute)}
-a{color:var(--blue)}
-:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
-footer{padding-top:80px;padding-bottom:40px;color:var(--mute)}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iwin Thanikal — Business Analyst</title>
+  <meta
+    name="description"
+    content="Iwin Thanikal is a Business Analyst based in Navi Mumbai, Maharashtra, translating ambiguous requirements into crisp specifications, scalable workflows, and shipped products."
+  />
+
+  <!-- Open Graph / LinkedIn -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://iwinthanikal.github.io/" />
+  <meta property="og:title" content="Iwin Thanikal — Business Analyst" />
+  <meta
+    property="og:description"
+    content="Business analyst with a marketing background, including residential real estate. Translating ambiguous requirements into crisp specifications, scalable workflows, and shipped products."
+  />
+  <meta property="og:site_name" content="Iwin Thanikal" />
+
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --text: #141413;
+      --text-muted: #5a5955;
+      --border: #e4e2da;
+      --accent: #141413;
+      --accent-hover: #2c2c29;
+      --accent-text: #f8f7f4;
+      --max-width: 720px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle scroll progress hairline at top */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--text);
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 80px 24px 72px;
+    }
+
+    /* Header / Hero */
+    header {
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .name {
+      margin: 0;
+      font-size: clamp(2.1rem, 5.2vw, 2.9rem);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+    }
+
+    .role {
+      margin: 12px 0 6px;
+      font-size: 1.125rem;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .location {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 20px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      line-height: 1;
+      text-decoration: none;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      transition:
+        background-color 0.2s var(--ease-out),
+        border-color 0.2s var(--ease-out),
+        color 0.2s var(--ease-out),
+        transform 0.2s var(--ease-out);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+      border-color: var(--text-muted);
+      background-color: #f1efe9;
+    }
+
+    .btn:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2 {
+      margin: 0 0 24px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    p {
+      margin: 0;
+    }
+
+    /* Staggered Hero Load Animation */
+    .hero-anim {
+      opacity: 0;
+      transform: translateY(14px);
+      animation: fadeUp 0.75s var(--ease-out) forwards;
+    }
+
+    .hero-anim.delay-1 { animation-delay: 0.06s; }
+    .hero-anim.delay-2 { animation-delay: 0.14s; }
+    .hero-anim.delay-3 { animation-delay: 0.22s; }
+    .hero-anim.delay-4 { animation-delay: 0.30s; }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition:
+        opacity 0.7s var(--ease-out),
+        transform 0.7s var(--ease-out);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Entries */
+    .entry + .entry {
+      margin-top: 32px;
+    }
+
+    .entry-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4px 16px;
+    }
+
+    .entry-title {
+      margin: 0;
+      font-size: 1.0625rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .entry-meta {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .entry-sub {
+      margin: 4px 0 0;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .entry-desc {
+      margin: 10px 0 0;
+      color: var(--text);
+    }
+
+    /* Interactive Project Cards (subtle hairline lift) */
+    .project-card {
+      padding: 20px;
+      margin: 0 -20px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition:
+        background-color 0.25s var(--ease-out),
+        border-color 0.25s var(--ease-out),
+        transform 0.25s var(--ease-out);
+    }
+
+    .project-card + .project-card {
+      margin-top: 12px;
+    }
+
+    .project-card:hover {
+      background-color: var(--surface);
+      border-color: var(--border);
+      transform: translateY(-2px);
+    }
+
+    .entry-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+      position: relative;
+    }
+
+    .entry-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 1px;
+      background-color: currentColor;
+      transform: scaleX(0.3);
+      transform-origin: left;
+      opacity: 0.4;
+      transition: transform 0.25s var(--ease-out), opacity 0.25s var(--ease-out);
+    }
+
+    .entry-link:hover::after {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+
+    .entry-link .arrow {
+      display: inline-block;
+      transition: transform 0.2s var(--ease-out);
+    }
+
+    .entry-link:hover .arrow {
+      transform: translateX(3px);
+    }
+
+    /* Certifications */
+    .cert-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .cert-list li {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4px 16px;
+      transition: padding-left 0.2s var(--ease-out);
+    }
+
+    .cert-list li:hover {
+      padding-left: 6px;
+    }
+
+    .cert-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .cert-name {
+      font-weight: 500;
+    }
+
+    .cert-issuer {
+      color: var(--text-muted);
+      font-size: 0.9375rem;
+    }
+
+    /* Footer */
+    footer {
+      padding-top: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px 24px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    /* Respect reduced motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-anim,
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .scroll-progress {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 52px 20px 48px;
+      }
+
+      header {
+        padding-bottom: 40px;
+      }
+
+      section {
+        padding: 44px 0;
+      }
+
+      .project-card {
+        margin: 0 -12px;
+        padding: 16px 12px;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
 <body>
-<nav class="wrap"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-<header class="wrap">
-  <h1>Iwin Thanikal</h1>
-  <p class="lead">Business Analyst in Navi Mumbai. I turn messy requirements into clear workflows, and I build working products with code and AI.</p>
-  <div class="btns">
-    <a class="btn main" href="https://www.linkedin.com/in/iwinthanikal/" target="_blank" rel="noopener">Connect on LinkedIn</a>
-    <a class="btn" href="https://github.com/iwinthanikal" target="_blank" rel="noopener">View GitHub</a>
-    <a class="btn" href="mailto:iwinthanikal@gmail.com">Email me</a>
-  </div>
-  <canvas id="flow" role="button" tabindex="0" aria-label="Animation: scattered requirements organising into a workflow"></canvas>
-  <p class="hint">Tap the dots to turn a messy brief into a workflow, and back.</p>
-</header>
+  <main class="container">
+    <header>
+      <h1 class="name hero-anim delay-1">Iwin Thanikal</h1>
+      <p class="role hero-anim delay-2">Business Analyst</p>
+      <p class="location hero-anim delay-3">Navi Mumbai, Maharashtra, India</p>
+      <div class="actions hero-anim delay-4" aria-label="Primary links">
+        <a
+          class="btn btn-primary"
+          href="https://www.linkedin.com/in/iwinthanikal/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LinkedIn
+        </a>
+        <a class="btn btn-secondary" href="mailto:iwinthanikal@gmail.com">
+          Email
+        </a>
+        <a
+          class="btn btn-secondary"
+          href="https://github.com/iwinthanikal"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+      </div>
+    </header>
 
-<main class="wrap">
-<section id="work">
-  <h2>Projects</h2>
-  <details open><summary><h3>CRM and Complaint Management System</h3></summary><p>A 60-page business analysis package with a BRD, workflow diagram, wireframes and use cases.</p></details>
-  <details><summary><h3>ProDepth</h3></summary><p>A Chrome extension that shows deeper stats on LinkedIn profiles.</p></details>
-  <details><summary><h3>Browser games</h3></summary><p>Delivery Kalesh, a 3D scooter racer, and Spa Monsoon GP, a rainy F1-style racer, both in Three.js.</p></details>
-</section>
+    <section id="about" class="reveal" aria-labelledby="about-heading">
+      <h2 id="about-heading">About</h2>
+      <p>
+        Business analyst with a marketing background, including residential real
+        estate. I bridge business goals and engineering—translating ambiguous
+        requirements into crisp specifications, scalable workflows, and shipped
+        products. I also build web tools and Chrome extensions, and produce
+        music independently.
+      </p>
+    </section>
 
-<section id="experience">
-  <h2>Experience</h2>
-  <div class="row"><b>Business Analyst, Osos Global</b><span>Aug 2026 to present, full-time</span></div>
-</section>
+    <section id="experience" class="reveal" aria-labelledby="experience-heading">
+      <h2 id="experience-heading">Experience</h2>
+      <article class="entry">
+        <div class="entry-header">
+          <h3 class="entry-title">Business Analyst</h3>
+          <span class="entry-meta">August 2026 – Present</span>
+        </div>
+        <p class="entry-sub">Osos Global · Navi Mumbai, Maharashtra · Full-time</p>
+      </article>
+    </section>
 
-<section id="education">
-  <h2>Education</h2>
-  <div class="row"><b>Tech Business Analysis Training Institute</b><span>May to Jul 2026</span></div>
-  <div class="row"><b>BBA in Marketing, Bakliwal Foundation</b><span>Aug 2023 to Apr 2026</span></div>
-  <div class="row"><b>Harman International School</b><span>Jun 2009 to Mar 2023</span></div>
-</section>
+    <section id="projects" class="reveal" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projects</h2>
 
-<section>
-  <h2>Certifications</h2>
-  <div class="row"><b>Google AI Essentials</b><span>Google, via Coursera</span></div>
-  <div class="row"><b>Effective Leadership</b><span>HP LIFE</span></div>
-  <div class="row"><b>Market Research</b><span>Great Learning</span></div>
-</section>
+      <article class="entry project-card">
+        <div class="entry-header">
+          <h3 class="entry-title">CRM and Complaint Management System</h3>
+        </div>
+        <p class="entry-desc">
+          End-to-end 60-page system specification covering a Business
+          Requirements Document (BRD), process flows, wireframes, and edge-case
+          use cases designed to reduce resolution friction.
+        </p>
+        <a
+          class="entry-link"
+          href="https://github.com/iwinthanikal/crm-complaint-management-system"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View on GitHub <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </article>
 
-<section id="contact">
-  <h2>Let’s talk</h2>
-  <p>Write to <a href="mailto:iwinthanikal@gmail.com">iwinthanikal@gmail.com</a>.</p>
-</section>
-</main>
-<footer class="wrap">© 2027 Iwin Thanikal</footer>
+      <article class="entry project-card">
+        <div class="entry-header">
+          <h3 class="entry-title">ProDepth</h3>
+        </div>
+        <p class="entry-desc">
+          A lightweight Chrome extension that extracts and surfaces deeper
+          engagement and profile metrics directly inside LinkedIn.
+        </p>
+        <a
+          class="entry-link"
+          href="https://github.com/iwinthanikal/prodepth"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View on GitHub <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </article>
+    </section>
 
-<script>
-const c=document.getElementById('flow'),x=c.getContext('2d');
-const names=['Brief','Requirements','Analysis','Design','Launch'];
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const dots=Array.from({length:60},(_,i)=>({g:i%5,a:Math.random()*6.28,r:Math.random(),u:Math.random(),v:Math.random(),px:0,py:0}));
-let W,H,tidy=still,t=0;
-function size(){const d=devicePixelRatio||1;W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
-function draw(){
-  t+=still?0:.01;
-  x.clearRect(0,0,W,H);
-  const node=g=>[W*(.1+g*.2),H/2+(g%2?45:-45)];
-  dots.forEach((p,i)=>{
-    const [nx,ny]=node(p.g),rad=8+p.r*26;
-    const tx=tidy?nx+Math.cos(p.a+t)*rad:p.u*W+Math.sin(t+i)*14;
-    const ty=tidy?ny+Math.sin(p.a+t)*rad:p.v*H+Math.cos(t+i)*14;
-    const k=still?1:.05;p.px+=(tx-p.px)*k;p.py+=(ty-p.py)*k;
-  });
-  x.lineWidth=1;x.strokeStyle='rgba(47,82,224,.18)';
-  dots.forEach((p,i)=>dots.slice(i+1).forEach(q=>{
-    if(Math.hypot(p.px-q.px,p.py-q.py)<50){x.beginPath();x.moveTo(p.px,p.py);x.lineTo(q.px,q.py);x.stroke()}
-  }));
-  if(tidy){
-    x.strokeStyle='#0e9f84';x.lineWidth=2;x.beginPath();
-    names.forEach((_,g)=>x.lineTo(...node(g)));x.stroke();
-  }
-  dots.forEach(p=>{x.fillStyle=p.g%2?'#0e9f84':'#2f52e0';x.beginPath();x.arc(p.px,p.py,2.5,0,6.28);x.fill()});
-  if(tidy){
-    x.fillStyle='#101a33';x.textAlign='center';x.font=`600 ${W<500?10:14}px 'Instrument Sans',sans-serif`;
-    names.forEach((n,g)=>{const [a,b]=node(g);x.fillText(n,a,b+(g%2?52:-44))});
-  }
-  if(!still)requestAnimationFrame(draw);
-}
-function flip(){tidy=!tidy;if(still)draw()}
-c.onclick=flip;
-c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};
-onresize=()=>{size();if(still)draw()};
-size();draw();
-if(!still)setTimeout(()=>tidy=true,1500);
-</script>
+    <section id="education" class="reveal" aria-labelledby="education-heading">
+      <h2 id="education-heading">Education</h2>
+
+      <article class="entry">
+        <div class="entry-header">
+          <h3 class="entry-title">Tech Business Analysis Training Institute</h3>
+          <span class="entry-meta">May 2026 – July 2026</span>
+        </div>
+        <p class="entry-desc">
+          Skills include Microsoft Power BI, IT business analysis and 11 more.
+        </p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-header">
+          <h3 class="entry-title">Bachelor of Business Administration (BBA), Marketing</h3>
+          <span class="entry-meta">August 2023 – April 2026</span>
+        </div>
+        <p class="entry-sub">Bakliwal Foundation</p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-header">
+          <h3 class="entry-title">Harman International School</h3>
+          <span class="entry-meta">June 2009 – March 2023</span>
+        </div>
+        <p class="entry-sub">Secondary and higher secondary</p>
+      </article>
+    </section>
+
+    <section id="certifications" class="reveal" aria-labelledby="certifications-heading">
+      <h2 id="certifications-heading">Certifications</h2>
+      <ul class="cert-list">
+        <li>
+          <span class="cert-name">Google AI Essentials</span>
+          <span class="cert-issuer">Google (via Coursera)</span>
+        </li>
+        <li>
+          <span class="cert-name">Effective Leadership</span>
+          <span class="cert-issuer">HP LIFE</span>
+        </li>
+        <li>
+          <span class="cert-name">Market Research</span>
+          <span class="cert-issuer">Great Learning</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="reveal">
+      <span>© 2027 Iwin Thanikal</span>
+      <div class="footer-links">
+        <a
+          href="https://www.linkedin.com/in/iwinthanikal/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LinkedIn
+        </a>
+        <a href="mailto:iwinthanikal@gmail.com">Email</a>
+        <a
+          href="https://github.com/iwinthanikal"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Subtle scroll progress bar
+    const progressBar = document.getElementById('scrollProgress');
+    function updateProgress() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(scrollTop / docHeight, 1) : 0;
+      progressBar.style.transform = `scaleX(${progress})`;
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+
+    // IntersectionObserver for smooth scroll reveals
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
+    );
+    reveals.forEach((el) => observer.observe(el));
+  </script>
 </body>
 </html>

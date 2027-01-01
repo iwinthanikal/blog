@@ -1,98 +1,455 @@
-  <nav class="actions" aria-label="Contact links">
-    <a class="button button-primary" href="https://www.linkedin.com/in/iwinthanikal/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    <a class="button" href="mailto:iwinthanikal@gmail.com">Email</a>
-    <a class="button" href="https://github.com/iwinthanikal" target="_blank" rel="noopener noreferrer">GitHub</a>
-  </nav>
-</header>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iwin Thanikal — Business Analyst</title>
+  <meta
+    name="description"
+    content="Iwin Thanikal is a Business Analyst based in Navi Mumbai, Maharashtra, with a marketing background, turning requirements into documentation, workflows, web tools, and Chrome extensions."
+  />
 
-<main>
-  <section id="about" aria-labelledby="about-heading">
-    <h2 id="about-heading">About</h2>
-    <p class="intro">
-      Business analyst with a marketing background, including residential real estate. I turn requirements into clear documentation, workflows, and working products. I also build web tools and Chrome extensions, and produce music independently.
-    </p>
-  </section>
+  <!-- Open Graph / LinkedIn -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://iwinthanikal.github.io/" />
+  <meta property="og:title" content="Iwin Thanikal — Business Analyst" />
+  <meta
+    property="og:description"
+    content="Business analyst with a marketing background, including residential real estate. Turning requirements into clear documentation, workflows, and working products."
+  />
+  <meta property="og:site_name" content="Iwin Thanikal" />
 
-  <section id="experience" aria-labelledby="experience-heading">
-    <h2 id="experience-heading">Experience</h2>
-    <article class="entry">
-      <div class="entry-heading">
-        <h3>Business Analyst</h3>
-        <span class="date">August 2026 – Present</span>
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --text: #161615;
+      --text-muted: #575652;
+      --border: #e5e3dc;
+      --accent: #161615;
+      --accent-hover: #2d2d2a;
+      --accent-text: #f8f7f4;
+      --max-width: 700px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 72px 24px 64px;
+    }
+
+    /* Header / Hero */
+    header {
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .name {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .role {
+      margin: 10px 0 6px;
+      font-size: 1.125rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .location {
+      margin: 0;
+      font-size: 0.975rem;
+      color: var(--text-muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      line-height: 1;
+      text-decoration: none;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+      border-color: var(--text-muted);
+      background-color: #f2f0eb;
+    }
+
+    .btn:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
+    }
+
+    /* Sections */
+    section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2 {
+      margin: 0 0 22px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    p {
+      margin: 0;
+    }
+
+    /* Entries */
+    .entry + .entry {
+      margin-top: 32px;
+    }
+
+    .entry-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4px 16px;
+    }
+
+    .entry-title {
+      margin: 0;
+      font-size: 1.0625rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .entry-meta {
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+    }
+
+    .entry-sub {
+      margin: 3px 0 0;
+      font-size: 0.975rem;
+      color: var(--text-muted);
+    }
+
+    .entry-desc {
+      margin: 10px 0 0;
+      color: var(--text);
+    }
+
+    .entry-link {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .entry-link:hover {
+      color: var(--text-muted);
+    }
+
+    /* Certifications */
+    .cert-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .cert-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4px 16px;
+    }
+
+    .cert-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .cert-name {
+      font-weight: 500;
+    }
+
+    .cert-issuer {
+      color: var(--text-muted);
+      font-size: 0.9375rem;
+    }
+
+    /* Footer */
+    footer {
+      padding-top: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px 24px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 48px 20px 48px;
+      }
+
+      header {
+        padding-bottom: 40px;
+      }
+
+      section {
+        padding: 40px 0;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1 class="name">Iwin Thanikal</h1>
+      <p class="role">Business Analyst</p>
+      <p class="location">Navi Mumbai, Maharashtra, India</p>
+      <div class="actions" aria-label="Primary links">
+        <a
+          class="btn btn-primary"
+          href="https://www.linkedin.com/in/iwinthanikal/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LinkedIn
+        </a>
+        <a class="btn btn-secondary" href="mailto:iwinthanikal@gmail.com">
+          Email
+        </a>
+        <a
+          class="btn btn-secondary"
+          href="https://github.com/iwinthanikal"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
       </div>
-      <p class="subline">Osos Global · Full-time · Navi Mumbai, Maharashtra</p>
-    </article>
-  </section>
+    </header>
 
-  <section id="projects" aria-labelledby="projects-heading">
-    <h2 id="projects-heading">Projects</h2>
-
-    <article class="entry">
-      <div class="entry-heading">
-        <h3>CRM and Complaint Management System</h3>
-      </div>
+    <section id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About</h2>
       <p>
-        A 60-page business analysis portfolio project featuring a business requirements document, workflow diagram, wireframes, and use cases.
+        Business analyst with a marketing background, including residential real
+        estate. I turn requirements into clear documentation, workflows and
+        working products. I also build web tools and Chrome extensions, and
+        produce music independently.
       </p>
-      <a class="project-link" href="https://github.com/iwinthanikal" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
-    </article>
+    </section>
 
-    <article class="entry">
-      <div class="entry-heading">
-        <h3>ProDepth</h3>
-      </div>
-      <p>A Chrome extension that shows deep stats for LinkedIn profiles.</p>
-      <a class="project-link" href="https://github.com/iwinthanikal" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
-    </article>
-  </section>
-
-  <section id="education" aria-labelledby="education-heading">
-    <h2 id="education-heading">Education</h2>
-
-    <article class="entry">
-      <div class="entry-heading">
-        <h3>Tech Business Analysis Training Institute</h3>
-        <span class="date">May 2026 – July 2026</span>
-      </div>
-      <p>Training in Microsoft Power BI, IT business analysis, and 11 additional skills.</p>
-    </article>
-
-    <article class="entry">
-      <div class="entry-heading">
-        <h3>Bachelor of Business Administration (BBA), Marketing</h3>
-        <span class="date">August 2023 – April 2026</span>
-      </div>
-      <p class="subline">Bakliwal Foundation</p>
-    </article>
-
-    <article class="entry">
-      <div class="entry-heading">
-        <h3>Secondary and Higher Secondary</h3>
-        <span class="date">June 2009 – March 2023</span>
-      </div>
-      <p class="subline">Harman International School</p>
-    </article>
-  </section>
-
-  <section id="certifications" aria-labelledby="certifications-heading">
-    <h2 id="certifications-heading">Certifications</h2>
-    <div class="certifications">
-      <article class="certification">
-        <h3>Google AI Essentials</h3>
-        <p>Google · via Coursera</p>
+    <section id="experience" aria-labelledby="experience-heading">
+      <h2 id="experience-heading">Experience</h2>
+      <article class="entry">
+        <div class="entry-header">
+          <h3 class="entry-title">Business Analyst</h3>
+          <span class="entry-meta">August 2026 – Present</span>
+        </div>
+        <p class="entry-sub">Osos Global · Navi Mumbai, Maharashtra · Full-time</p>
       </article>
-      <article class="certification">
-        <h3>Effective Leadership</h3>
-        <p>HP LIFE</p>
-      </article>
-      <article class="certification">
-        <h3>Market Research</h3>
-        <p>Great Learning</p>
-      </article>
-    </div>
-  </section>
-</main>
+    </section>
 
-<footer>
-  <p>© <span id="year">2026</span> Iwin Thanikal</p>
-</footer>
+    <section id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projects</h2>
+
+      <article class="entry">
+        <div class="entry-header">
+          <h3 class="entry-title">CRM and Complaint Management System</h3>
+        </div>
+        <p class="entry-desc">
+          A 60-page business analysis portfolio project with a BRD, workflow
+          diagram, wireframes and use cases.
+        </p>
+        <a
+          class="entry-link"
+          href="https://github.com/iwinthanikal/crm-complaint-management-system"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View on GitHub
+        </a>
+      </article>
+
+      <article class="entry">
+        <div class="entry-header">
+          <h3 class="entry-title">ProDepth</h3>
+        </div>
+        <p class="entry-desc">
+          A Chrome extension that shows deep stats for LinkedIn profiles.
+        </p>
+        <a
+          class="entry-link"
+          href="https://github.com/iwinthanikal/prodepth"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View on GitHub
+        </a>
+      </article>
+    </section>
+
+    <section id="education" aria-labelledby="education-heading">
+      <h2 id="education-heading">Education</h2>
+
+      <article class="entry">
+        <div class="entry-header">
+          <h3 class="entry-title">Tech Business Analysis Training Institute</h3>
+          <span class="entry-meta">May 2026 – July 2026</span>
+        </div>
+        <p class="entry-desc">
+          Skills include Microsoft Power BI, IT business analysis and 11 more.
+        </p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-header">
+          <h3 class="entry-title">Bachelor of Business Administration (BBA), Marketing</h3>
+          <span class="entry-meta">August 2023 – April 2026</span>
+        </div>
+        <p class="entry-sub">Bakliwal Foundation</p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-header">
+          <h3 class="entry-title">Harman International School</h3>
+          <span class="entry-meta">June 2009 – March 2023</span>
+        </div>
+        <p class="entry-sub">Secondary and higher secondary</p>
+      </article>
+    </section>
+
+    <section id="certifications" aria-labelledby="certifications-heading">
+      <h2 id="certifications-heading">Certifications</h2>
+      <ul class="cert-list">
+        <li>
+          <span class="cert-name">Google AI Essentials</span>
+          <span class="cert-issuer">Google (via Coursera)</span>
+        </li>
+        <li>
+          <span class="cert-name">Effective Leadership</span>
+          <span class="cert-issuer">HP LIFE</span>
+        </li>
+        <li>
+          <span class="cert-name">Market Research</span>
+          <span class="cert-issuer">Great Learning</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>© 2027 Iwin Thanikal</span>
+      <div class="footer-links">
+        <a
+          href="https://www.linkedin.com/in/iwinthanikal/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LinkedIn
+        </a>
+        <a href="mailto:iwinthanikal@gmail.com">Email</a>
+        <a
+          href="https://github.com/iwinthanikal"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
